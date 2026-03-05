@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 Uzbekistan League Presentation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <!-- Language Data Script -->
+    <script src="lang.js"></script>
+</head>
+
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <div class="loading-text" data-i18n="loader_text">TIZIM YUKLANMOQDA... <span id="progress">0%</span></div>
+        </div>
+    </div>
+
+    <!-- Smoke Canvas -->
+    <canvas id="smokeCanvas"></canvas>
+
+    <!-- UI Overlays -->
+    <div id="flashbang"></div>
+    <!-- Buy Menu (B Key) -->
+    <div id="buy-menu">
+        <div class="wheel-container">
+            <div class="wheel-sector" data-slide="0" style="--i:0;"><span data-i18n="menu_home">HOME</span></div>
+            <div class="wheel-sector" data-slide="1" style="--i:1;"><span data-i18n="menu_cards">CARDS</span></div>
+            <div class="wheel-sector" data-slide="2" style="--i:2;"><span data-i18n="menu_prizes">PRIZES</span></div>
+            <div class="wheel-sector" data-slide="3" style="--i:3;"><span data-i18n="menu_partners">PARTNERS</span>
+            </div>
+            <div class="wheel-sector" data-slide="4" style="--i:4;"><span data-i18n="menu_contact">CONTACT</span></div>
+            <div class="wheel-center" data-i18n="menu_buy">BUY</div>
+        </div>
+    </div>
+    <!-- Sniper Scope (Right Click) -->
+    <div id="sniper-scope">
+        <div class="scope-crosshair"></div>
+        <div class="scope-circle"></div>
+    </div>
+    <div id="kill-feed"></div>
+    <div id="fake-chat"></div>
+    <div id="fake-chat"></div>
+
+    <!-- Top Left Controls -->
+    <div class="ui-top-left" style="position: fixed; top: 100px; left: 20px; z-index: 10001; display: flex; gap: 10px;">
+        <button id="caseOpenBtn" class="case-btn">
+            <span class="case-icon">📦</span>
+            <span class="case-label" data-i18n="open_case">OPEN CASE</span>
+        </button>
+    </div>
+
+    <!-- UI Controls -->
+    <div class="ui-controls"
+        style="position: fixed; top: 20px; right: 20px; z-index: 10001; display: flex; gap: 10px; align-items: center;">
+        <button id="smokeToggle" class="control-btn music-btn">
+            <div class="status-light"></div>
+            <div class="icon-container">
+                <svg class="icon icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M8 10h8M8 14h8" />
+                </svg>
+                <svg class="icon icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+            </div>
+            <span class="btn-label" data-i18n="smoke_btn">SMOKE</span>
+        </button>
+        <button id="musicToggle" class="control-btn music-btn">
+            <div class="status-light"></div>
+            <div class="icon-container">
+                <!-- Volume On Icon (Hidden locally by default, handled by CSS/JS) -->
+                <svg class="icon icon-on" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path
+                        d="M15.54 8.46C16.4774 9.39764 17.0041 10.6692 17.0041 11.995C17.0041 13.3208 16.4774 14.5924 15.54 15.53"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                        d="M19.07 4.93C20.9447 6.80527 21.9979 9.34836 21.9979 12C21.9979 14.6516 20.9447 17.1947 19.07 19.07"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <!-- Volume Off Icon -->
+                <svg class="icon icon-off" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M23 9L17 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M17 9L23 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <span class="btn-label" data-i18n="audio_btn">AUDIO</span>
+        </button>
+        <!-- Theme Toggle (Restored) -->
+        <button class="theme-toggle" id="themeToggle" title="SWITCH SIDE">
+            <!-- Text removed to just show icon -->
+        </button>
+        <!-- Language Toggle -->
+        <button class="lang-toggle" id="langToggle">
+            UZ
+        </button>
+    </div>
+
+    <!-- Scoreboard (Tab) -->
+    <div id="scoreboard">
+        <div class="sb-header">
+            <span data-i18n="sb_title">CS2 UZBEKISTAN LEAGUE</span>
+            <span data-i18n="sb_status">MATCH STATUS: LIVE</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; width:100%;">
+            <div class="sb-team ct" style="flex:1;">
+                <h3>CT FORCES <span style="color:var(--primary-neon)">14</span></h3>
+                <div class="sb-list">
+                    <div class="sb-row"><span class="sb-name">YOU (ADMIN)</span><span class="sb-stats">SCORE: 999</span>
+                    </div>
+                    <div class="sb-row"><span class="sb-name">BOT ALBERT</span><span class="sb-stats">ALIVE</span></div>
+                    <div class="sb-row"><span class="sb-name">BOT GABEN</span><span class="sb-stats">ALIVE</span></div>
+                    <div class="sb-row"><span class="sb-name">BOT CHRIS</span><span class="sb-stats">DEAD</span></div>
+                    <div class="sb-row"><span class="sb-name">BOT JOHN</span><span class="sb-stats">ALIVE</span></div>
+                </div>
+            </div>
+            <div class="sb-team t" style="flex:1;">
+                <h3>TERRORIST FORCES <span style="color:var(--secondary-neon)">11</span></h3>
+                <div class="sb-list">
+                    <div class="sb-row"><span class="sb-name">TEAM SPIRIT</span><span class="sb-stats">INVITED</span>
+                    </div>
+                    <div class="sb-row"><span class="sb-name">TEAM VITALITY</span><span class="sb-stats">INVITED</span>
+                    </div>
+                    <div class="sb-row"><span class="sb-name">NAVI</span><span class="sb-stats">INVITED</span></div>
+                    <div class="sb-row"><span class="sb-name">FAZE CLAN</span><span class="sb-stats">INVITED</span>
+                    </div>
+                    <div class="sb-row"><span class="sb-name">G2 ESPORTS</span><span class="sb-stats">INVITED</span>
+                    </div>
+                    <div class="sb-row"><span class="sb-name">BOT ALEX</span><span class="sb-stats">ALIVE</span></div>
+                    <div class="sb-row"><span class="sb-name">BOT VLAD</span><span class="sb-stats">DEAD</span></div>
+                    <div class="sb-row"><span class="sb-name">BOT DMITRY</span><span class="sb-stats">ALIVE</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bomb Plant UI (Hold E) -->
+    <div id="plant-ui">
+        <div class="plant-text" data-i18n="planting">PLANTING BOMB...</div>
+        <div class="plant-bar-bg">
+            <div class="plant-bar-fill" id="plantBar"></div>
+        </div>
+    </div>
+    <div class="plant-success-msg" id="plantSuccess" data-i18n="planted">BOMB HAS BEEN PLANTED</div>
+
+    <!-- AUDIO FILES -->
+    <!-- Short beep for hover (Sine wave beep) -->
+    <audio id="hoverSound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"></audio>
+    <!-- Click sound (High pitch beep) - UPDATED with valid tiny wav if possible, but for now reverting to a known small beep or keeping placeholder if user intends to provide own. I will try to provide a very simple functional beep. -->
+    <!-- Actually, let's use a real short beep base64 -->
+    <audio id="hoverSound"
+        src="data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YXAAAAEAAQ="></audio>
+    <audio id="clickSound"
+        src="data:audio/wav;base64,UklGRrAAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YXQAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA="></audio>
+
+    <!-- Theme Toggle (Moved to top right) -->
+
+    <div class="slides-container">
+        <!-- Slide 1: Intro -->
+        <section class="slide active" id="slide-1">
+            <div class="content">
+                <img src="logo.png" class="main-logo" alt="CS2 League Logo">
+                <h1 class="neon-text" style="display:none;" data-i18n="slide1_title">CS2 UZBEKISTAN</h1>
+                <h2 class="neon-sub" style="display:none;" data-i18n="slide1_subtitle">PRO LEAGUE</h2>
+                <p data-i18n="slide1_desc">O'zbekistonda Kiber Sportning Yangi Davri</p>
+                <div class="decoration-circle"></div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Format (Points System) -->
+        <section class="slide" id="slide-2">
+            <div class="content">
+                <h2 class="neon-title glitch" data-text="TURNIR FORMATI" data-i18n="slide2_title">TURNIR FORMATI</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3 data-i18n="slide2_card1_title">LIGA TIZIMI</h3>
+                        <p data-i18n="slide2_card1_desc">Jamoalar mavsum davomida o'zaro bellashadilar.</p>
+                    </div>
+                    <div class="card">
+                        <h3 data-i18n="slide2_card2_title">BALL YIG'ISH</h3>
+                        <p data-i18n="slide2_card2_desc">Har bir g'alaba va durang uchun ochkolar beriladi.</p>
+                    </div>
+                    <div class="card">
+                        <h3 data-i18n="slide2_card3_title">REYTING</h3>
+                        <p data-i18n="slide2_card3_desc">Eng ko'p ball to'plagan jamoalar final bosqichiga chiqadi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Prize Pool -->
+        <section class="slide" id="slide-3">
+            <div class="content">
+                <h2 class="neon-title glitch" data-text="MUKOFOT JAMG'ARMASI" data-i18n="slide3_title">MUKOFOT
+                    JAMG'ARMASI</h2>
+                <div class="prizes">
+                    <div class="prize-card second">
+                        <h3 data-i18n="slide3_place2">2-O'RIN</h3>
+                        <p class="amount">50,000,000</p>
+                        <span data-i18n="slide3_currency">SO'M</span>
+                    </div>
+                    <div class="prize-card first">
+                        <h3 data-i18n="slide3_place1">1-O'RIN</h3>
+                        <p class="amount">100,000,000</p>
+                        <span data-i18n="slide3_currency">SO'M</span>
+                    </div>
+                    <div class="prize-card third">
+                        <h3 data-i18n="slide3_place3">3-O'RIN</h3>
+                        <p class="amount">30,000,000</p>
+                        <span data-i18n="slide3_currency">SO'M</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Partners -->
+        <section class="slide" id="slide-4">
+            <div class="content">
+                <h2 class="neon-title glitch" data-text="HAMKORLAR" data-i18n="slide4_title">HAMKORLAR</h2>
+                <div class="partners-status">
+                    <p data-i18n="slide4_desc1">Hozircha loyiha ochiq hamkorlik uchun.</p>
+                    <p class="partners-cta" data-i18n="slide4_desc2">Sizning logotipingiz shu yerda bo'lishi mumkin!</p>
+                    <div class="placeholder-logo" data-i18n="slide4_partner_btn">HAMKOR BO'LING</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Contacts -->
+        <section class="slide" id="slide-5">
+            <div class="content">
+                <h2 class="neon-title glitch" data-text="BOG'LANISH" data-i18n="slide5_title">BOG'LANISH</h2>
+                <div class="contact-info">
+                    <p data-i18n="slide5_desc1">Savollar va Hamkorlik uchun:</p>
+                    <a href="tel:+998913449709" class="phone-number">+998 91 344 9709</a>
+                    <p class="footer-msg" data-i18n="slide5_desc2">Katta o'yinlarga tayyormisiz?</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Case Spinner Modal -->
+    <div id="case-spinner-modal" class="modal-overlay">
+        <div class="spinner-container">
+            <div class="spinner-window">
+                <div class="spinner-track" id="spinnerTrack">
+                    <!-- Items generated by JS -->
+                </div>
+                <div class="spinner-marker"></div>
+            </div>
+            <div class="case-status" id="caseStatus" data-i18n="opening_case">OPENING...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn">❮</button>
+        <div class="slide-counter"><span id="currentSlide">1</span> / 5</div>
+        <button id="nextBtn" class="nav-btn">❯</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
